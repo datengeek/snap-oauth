@@ -1,1 +1,39 @@
 
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Snap OAuth Callback</title>
+</head>
+<body>
+    <h2>Snap OAuth Callback</h2>
+    <p id="status">Reading OAuth response...</p>
+    <pre id="result"></pre>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const code = params.get("code");
+        const error = params.get("error");
+        const errorDescription = params.get("error_description");
+
+        if (code) {
+            document.getElementById("status").textContent =
+                "Authorization code received:";
+
+            document.getElementById("result").textContent = code;
+
+        } else if (error) {
+            document.getElementById("status").textContent =
+                "OAuth error:";
+
+            document.getElementById("result").textContent =
+                error + "\n" + (errorDescription || "");
+
+        } else {
+            document.getElementById("status").textContent =
+                "No OAuth response yet.";
+        }
+    </script>
+</body>
+</html>
